@@ -1,25 +1,25 @@
 # Deepak Sundriyal: portfolio website
 
-A static, responsive portfolio. It needs no framework and no build server: open `index.html` in a browser.
+A static, responsive portfolio. It needs no framework and no build server: open `docs/index.html` in a browser.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page. It is generated from `gen.py`, so make content changes there. |
+| `docs/index.html` | The page. It is generated from `gen.py`, so make content changes there. |
 | `gen.py` | All the content: metrics, systems, websites, services, experience, skills and contact. |
-| `assets/css/style.css` | Design. Colours and fonts are at the top. |
-| `assets/js/main.js` | Animations (scroll reveals, counters, live website previews, hero effects, magnetic buttons), mobile menu, industry filters and the contact form. All motion turns off when the visitor's device asks for reduced motion. |
-| `assets/img/work/` | Full-page and mobile screenshots of the 11 live websites (the full-page image scrolls on hover). |
-| `assets/img/systems/` | Put the SparrowSuite, Fairlink and other system screenshots here. |
-| `assets/Deepak-Sundriyal-Resume.pdf` | The "Download resume" file. |
+| `docs/assets/css/style.css` | Design. Colours and fonts are at the top. |
+| `docs/assets/js/main.js` | Animations (scroll reveals, counters, live website previews, hero effects, magnetic buttons), mobile menu, industry filters and the contact form. All motion turns off when the visitor's device asks for reduced motion. |
+| `docs/assets/img/work/` | Full-page and mobile screenshots of the 11 live websites (the full-page image scrolls on hover). |
+| `docs/assets/img/systems/` | Put the SparrowSuite, Fairlink and other system screenshots here. |
+| `docs/assets/Deepak-Sundriyal-Resume.pdf` | The "Download resume" file. |
 
 ## Updating content
 
 1. Open `gen.py` and edit the lists near the top.
-2. Run `python3 gen.py`. This rewrites `index.html`.
+2. Run `python3 gen.py`. This rewrites `docs/index.html`.
 
-To add a system screenshot, save it as for example `assets/img/systems/sparrowsuite.jpg` (about 1600 px wide), then set `"shot": "assets/img/systems/sparrowsuite.jpg"` on that project in `gen.py` and run the script. Projects without a screenshot still lay out cleanly.
+To add a system screenshot, save it as for example `docs/assets/img/systems/sparrowsuite.jpg` (about 1600 px wide), then set `"shot": "docs/assets/img/systems/sparrowsuite.jpg"` on that project in `gen.py` and run the script. Projects without a screenshot still lay out cleanly.
 
 To add LinkedIn, set `LINKEDIN = "https://www.linkedin.com/in/..."` in `gen.py` and run the script.
 

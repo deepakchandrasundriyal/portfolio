@@ -1,4 +1,4 @@
-"""Builds index.html for Deepak Sundriyal's portfolio. Edit the data lists, then run: python3 gen.py"""
+"""Builds docs/index.html for Deepak Sundriyal's portfolio. Edit the data lists, then run: python3 gen.py"""
 from html import escape as E
 import json
 
@@ -322,5 +322,6 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-open("index.html", "w", encoding="utf-8").write(html)
-print("built index.html")
+# GitHub Pages publishes the docs/ folder of main
+open("docs/index.html", "w", encoding="utf-8").write(html)
+print("built docs/index.html")
