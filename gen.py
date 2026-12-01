@@ -11,14 +11,30 @@ METRICS = [("70+", "automation systems built single-handedly"), ("4,000+", "Goog
            ("90%", "lead conversion with automated lead capture"), ("6 h → 10 min", "daily checklist review time"),
            ("10+", "third-party API integrations")]
 
-# Enterprise systems. Add a screenshot later with "shot": "assets/img/systems/<file>.jpg"
-FEATURED = dict(
-    name="SparrowSuite: one operations platform for a restaurant chain",
+# Flagship platforms, shown as large navy cards. "shots" are screenshots in assets/img/systems/
+FEATURES = [
+ dict(name="SparrowSuite: one operations platform for a restaurant chain",
     org="Flying Sparrow Hospitality (FSH World), 2025", link="https://sparrowsuite.co.in", link_label="sparrowsuite.co.in",
-    intro="The four FSH brands (Nukkad, 1 Oak, Nest and Kipos) ran on more than 4,000 Google Sheets. I replaced them with one web platform that every outlet, manager and the head office now work in.",
-    modules=["IVR call recognition", "Flow management", "Digital loyalty cards", "Ads lead capture", "Inventory management", "Performance scoring", "Training videos", "Duty roster", "Checklists with photo gallery", "Admin CRM", "PetPooja billing sync", "Chat-to-SQL analytics"],
+    intro=["The four FSH brands (Nukkad, 1 Oak, Nest and Kipos) ran on more than 4,000 Google Sheets. I replaced them with one web platform that every outlet, manager and the head office now work in.",
+           "I also integrated the AiSensy WhatsApp API for automatic guest messages, and added online payment to the Kipos events booking site, events.kipospb.com."],
+    modules=["IVR call recognition", "Flow management", "Digital loyalty cards", "Ads lead capture", "Inventory management", "Performance scoring", "Training videos", "Duty roster", "Checklists with photo gallery", "Admin CRM", "PetPooja billing sync", "Chat-to-SQL analytics", "AiSensy WhatsApp API", "Event ticket payments"],
     stats=[("17+", "integrated modules"), ("4,000+", "sheets retired"), ("4", "restaurant brands")],
-    tech=["PHP", "MySQL", "JavaScript", "jQuery / Ajax", "REST APIs", "Wasabi S3", "PetPooja API"], shot="")
+    tech=["PHP", "MySQL", "JavaScript", "jQuery / Ajax", "REST APIs", "Wasabi S3", "PetPooja API", "AiSensy API", "Payment gateway"], shots=[]),
+ # Hotel CRM: heading + stats + modules only (no description, tech or screenshots)
+ dict(solo=True, name="Hotel CRM and booking ERP I built", org="Previous company, hotel management", link="", link_label="", intro=[],
+    modules=["Hotel directory", "Room categories", "Owner contracts", "Lease hotel owner bookings", "3-step booking flow", "Leads", "Travel agents", "Quotations", "Follow-up reminders", "Notifications", "Target vs achievement", "Commission and incentives", "Auto WhatsApp and email"],
+    stats=[("10+", "connected modules"), ("3-step", "booking flow"), ("1", "dashboard for all sales work")],
+    tech=[], shots=[]),
+]
+
+# What every CRM / ERP build includes
+INCLUDES = [
+ ("Google Sheets to one web system", "Data moves out of scattered sheets into one database, with search, history and no copies that disagree."),
+ ("Login, roles and a day-one view", "Staff register and log in, and the first screen shows their own work: today's leads, follow-ups due and pending tasks."),
+ ("Automatic WhatsApp and email", "Confirmations, reminders, follow-ups and reports go out on the triggers the company chooses, with no one copying and pasting."),
+ ("Every employee's work on one dashboard", "Managers track targets, achievement, overdue follow-ups, conversions and commission per person, live."),
+ ("Manual steps removed", "Calculations, reminders, approvals and reports run by themselves, so the team spends time on customers, not data entry."),
+]
 
 SYSTEMS = [
  dict(name="Intelligent call center with IVR", org="FSH World", metric="90%", mlabel="customer satisfaction",
@@ -45,8 +61,11 @@ SYSTEMS = [
 ]
 
 # Website portfolio, grouped by industry
-INDUSTRIES = [("shop", "E-commerce"), ("resort", "Luxury resorts"), ("wild", "Jungle and safari"), ("stay", "Mountain and heritage stays"), ("food", "Restaurants and bars")]
+INDUSTRIES = [("soft", "Web software"), ("shop", "E-commerce"), ("resort", "Luxury resorts"), ("wild", "Jungle and safari"), ("stay", "Mountain and heritage stays"), ("food", "Restaurants and bars")]
 SITES = [
+ ("sparrowsuite", "soft", "SparrowSuite", "FSH World, Delhi NCR", "Operations platform for a 4-brand restaurant chain. One login for every outlet, manager and the head office, replacing 4,000+ Google Sheets.", "Employee portal"),
+ # needs assets/img/work/fairlinkgroup-full.jpg and -m.jpg first: ("fairlinkgroup", "soft", "Fairlink Group", "Hotel management, Delhi NCR", "Hotel CRM and booking ERP: leads, quotations, owner contracts, lease hotel bookings and an employee dashboard with targets and commission.", "Employee portal"),
+ ("referloan", "soft", "Refer Loan (Upniva)", "Fintech, India", "Loan marketplace with eligibility checks, OTP verification and EMI calculators. I tested every release: functional, regression, UI, API and database.", "QA tested"),
  ("vohrastore", "shop", "Vohra's Store", "Khari Baoli, Delhi", "Online store for a healthy-snacks brand: roasted makhana in seven flavours, with product pages, search and category filters, cart, checkout, order tracking, gift sets and video reels.", "20+"),
  ("maravelle", "resort", "Maravelle Retreat & Spa", "Ubud, Bali", "Jungle-view villas and spa retreat with a booking bar on the hero.", 12),
  ("kalliste", "resort", "Kalliste Cliff Suites", "Oia, Santorini", "Cave suites above the caldera, with a light Aegean look and suite detail pages.", 12),
@@ -60,22 +79,24 @@ SITES = [
  ("coalcopper", "food", "Coal & Copper Bar + Grill", "Indiranagar, Bengaluru", "Family bar and grill with a filterable menu, live happy-hour status and table and party booking.", 5),
 ]
 SITE_TECH = ["HTML5", "CSS3", "Bootstrap 5", "JavaScript"]
-URLS = {"vohrastore": "https://deepakchandrasundriyal.github.io/vohrastore/dist/home-2.html"}
+URLS = {"vohrastore": "https://deepakchandrasundriyal.github.io/vohrastore/dist/home-2.html",
+        "sparrowsuite": "https://sparrowsuite.co.in", "fairlinkgroup": "https://fairlinkgroup.com", "referloan": "https://upniva.com"}
 def site_url(sid): return URLS.get(sid, LIVE + sid + "/")
-SHIPPED = ["an IVR call center", "a chat-to-SQL AI assistant", "real-time inventory from billing data", "an ads lead capture system", "a B2B and B2C hotel booking platform", "an e-commerce store with cart and checkout"]
+SHIPPED = ["a hotel CRM with automated bookings", "an IVR call center", "a chat-to-SQL AI assistant", "real-time inventory from billing data", "an ads lead capture system", "a B2B and B2C hotel booking platform", "an e-commerce store with cart and checkout"]
 
 SERVICES = [
  ("Business websites and web apps", "A fast, mobile-first site for any business, with product or service pages, booking, enquiry or checkout flows and WhatsApp contact. Hosted and handed over with the code.", ["Booking, enquiry and order forms", "Product, service and pricing pages", "SEO basics and Google Maps"]),
  ("Business automation", "Turn repeated manual work into flows that run on their own: leads, reminders, reports, approvals and WhatsApp messages.", ["n8n, Zapier, Google Apps Script", "WhatsApp Business API", "Google Sheets to database"]),
- ("Custom ERP, CRM and dashboards", "Web software built around how your business actually works, from inventory and rosters to customer history and scorecards.", ["PHP and Laravel", "MySQL design and tuning", "Role-based access"]),
+ ("Custom ERP, CRM and dashboards", "Replace your Google Sheets with web software built around how your business actually works: logins for every employee, automatic WhatsApp and email, and one dashboard that tracks everyone's work.", ["PHP and Laravel", "MySQL design and tuning", "Role-based access", "Employee work dashboards"]),
  ("AI features and integrations", "Connect your billing, CRM and ad platforms, and add AI where it saves time, like asking your data questions in plain English.", ["ChatGPT and Claude APIs", "REST API integrations", "Natural language to SQL"]),
 ]
 
 EXPERIENCE = [
  ("Full Stack Developer", "Flying Sparrow Hospitality (FSH World)", "Mar 2025 – present", "Delhi NCR",
   "Single-handedly built 70+ automation systems for a multi-outlet restaurant chain (Nukkad, 1 Oak, Nest, Kipos), including the SparrowSuite platform.",
-  ["Built the IVR call center, flow management system, ads lead capture and checklist system", "Integrated the PetPooja billing API for live customer and transaction data", "Delivered the performance scoring dashboard, training video manager, duty roster and admin CRM"],
-  [("sparrowsuite.co.in", "https://sparrowsuite.co.in")]),
+  ["Built the IVR call center, flow management system, ads lead capture and checklist system", "Integrated the PetPooja billing API for live customer and transaction data",
+   "Integrated the AiSensy WhatsApp API and added online payment to the events booking site (events.kipospb.com)", "Delivered the performance scoring dashboard, training video manager, duty roster and admin CRM"],
+  [("sparrowsuite.co.in", "https://sparrowsuite.co.in"), ("events.kipospb.com", "https://events.kipospb.com")]),
  ("Backend Developer", "Fairlink Hotels", "Sep 2023 – Mar 2025", "Delhi NCR",
   "Maintained and extended hospitality management systems across multiple hotel and resort properties.",
   ["Built a B2B and B2C hotel booking platform with live availability and payment gateway", "Added features to company CRM systems and integrated third-party software", "Fixed bugs and tracked issues for the group's websites"],
@@ -117,13 +138,42 @@ def site_card(s):
             <img class="phone" src="assets/img/work/{sid}-m.jpg" alt="" loading="lazy" width="300" height="650">
           </a>
           <div class="site-t">
-            <h4>{E(name)}</h4><p class="loc">{E(loc)} <span>{pages} pages</span></p>
+            <h4>{E(name)}</h4><p class="loc">{E(loc)} <span>{pages if isinstance(pages, str) and not pages[0].isdigit() else f"{pages} pages"}</span></p>
             <p>{E(desc)}</p>
             {ext(site_url(sid), "View live site")}
           </div>
         </article>'''
 
-F = FEATURED
+def feature_card(F):
+    shots = ""
+    if F["shots"]:
+        shots = '<div class="feature-shots">' + "".join(f'<img src="{src}" alt="{E(alt)}" loading="lazy" width="1583" height="904">' for src, alt in F["shots"]) + "</div>"
+    link = ext(F["link"], F["link_label"]) if F.get("link") else ""
+    head = f'<p class="sys-org">{E(F["org"])}</p><h3>{E(F["name"])}</h3>' if F.get("solo") else ""
+    side = f'''<div class="feature-side">
+            {head}
+            <dl class="fstats">{"".join(f'<div><dd data-count>{E(n)}</dd><dt>{E(l)}</dt></div>' for n, l in F["stats"])}</dl>
+            <h4>Modules</h4>
+            <ul class="mods" data-stagger>{chips(F["modules"])}</ul>
+          </div>'''
+    if F.get("solo"):
+        return f'<article class="feature feature-solo" data-rv>\n          {side}\n        </article>'
+    return f'''<article class="feature" data-rv>
+          {shots}
+          <div class="feature-t">
+            <p class="sys-org">{E(F["org"])}</p>
+            <h3>{E(F["name"])}</h3>
+            {"".join(f"<p>{E(p)}</p>" for p in F["intro"])}
+            <ul class="tech">{chips(F["tech"])}</ul>
+            {link}
+          </div>
+          <div class="feature-side">
+            <dl class="fstats">{"".join(f'<div><dd data-count>{E(n)}</dd><dt>{E(l)}</dt></div>' for n, l in F["stats"])}</dl>
+            <h4>Modules</h4>
+            <ul class="mods" data-stagger>{chips(F["modules"])}</ul>
+          </div>
+        </article>'''
+
 html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,7 +213,7 @@ html = f'''<!DOCTYPE html>
         <div class="hero-t">
           <p class="hello">Deepak Sundriyal, full stack developer in New Delhi</p>
           <h1>I build the software that runs your business.</h1>
-          <p class="lead">3.5+ years of PHP, Laravel, MySQL and automation. At FSH World I replaced 4,000+ Google Sheets with one operations platform, and built 70+ systems along the way, from IVR call centers to an AI that answers questions in plain English.</p>
+          <p class="lead">3.5+ years of PHP, Laravel, MySQL and automation. At FSH World I replaced 4,000+ Google Sheets with one web platform, and I've shipped 70+ systems that take manual work off teams: CRMs and booking ERPs, automatic WhatsApp and email, dashboards that track every employee's work, and an AI that answers business questions in plain English.</p>
           <p class="shipped">Recently shipped <span class="rot" data-rot='{json.dumps(SHIPPED)}' aria-live="polite">{E(SHIPPED[0])}</span></p>
           <div class="ctas">
             <a class="btn" href="#contact" data-type="job">Hire me</a>
@@ -185,21 +235,12 @@ html = f'''<!DOCTYPE html>
       <div class="wrap">
         <div class="sec-head"><h2 data-split>Systems I've built</h2><p>Real software in daily use at a restaurant chain and a hotel group. Built, shipped and maintained by me.</p></div>
 
-        <article class="feature" data-rv>
-          {f'<img class="feature-shot" src="{F["shot"]}" alt="Screenshot of SparrowSuite" loading="lazy">' if F["shot"] else ""}
-          <div class="feature-t">
-            <p class="sys-org">{E(F["org"])}</p>
-            <h3>{E(F["name"])}</h3>
-            <p>{E(F["intro"])}</p>
-            <ul class="tech">{chips(F["tech"])}</ul>
-            {ext(F["link"], F["link_label"])}
-          </div>
-          <div class="feature-side">
-            <dl class="fstats">{"".join(f'<div><dd data-count>{E(n)}</dd><dt>{E(l)}</dt></div>' for n, l in F["stats"])}</dl>
-            <h4>Modules</h4>
-            <ul class="mods" data-stagger>{chips(F["modules"])}</ul>
-          </div>
-        </article>
+        {"".join(feature_card(F) for F in FEATURES)}
+
+        <div class="includes" data-rv>
+          <h3>What every CRM and ERP I build includes</h3>
+          <ol data-stagger>{"".join(f'<li><b>{E(h)}</b><span>{E(p)}</span></li>' for h, p in INCLUDES)}</ol>
+        </div>
 
         <div class="systems" data-stagger>{"".join(system_row(s) for s in SYSTEMS)}</div>
       </div>
@@ -281,5 +322,5 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-open("index.html", "w").write(html)
+open("index.html", "w", encoding="utf-8").write(html)
 print("built index.html")
