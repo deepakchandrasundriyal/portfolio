@@ -213,7 +213,7 @@ html = f'''<!DOCTYPE html>
         <div class="hero-t">
           <p class="hello">Deepak Sundriyal, full stack developer in New Delhi</p>
           <h1>I build the software that runs your business.</h1>
-          <p class="lead">3.5+ years of PHP, Laravel, MySQL and automation. At FSH World I replaced 4,000+ Google Sheets with one web platform, and I've shipped 70+ systems that take manual work off teams: CRMs and booking ERPs, automatic WhatsApp and email, dashboards that track every employee's work, and an AI that answers business questions in plain English.</p>
+          <p class="lead">3.5+ years of PHP, Laravel, MySQL and automation. At FSH World I replaced 4,000+ Google Sheets with one web platform, and I've shipped 70+ systems that take manual work off teams: CRMs and booking ERPs, automatic WhatsApp and email, dashboards that track every employee's work, third-party API integrations, and an AI that answers business questions in plain English.</p>
           <p class="shipped">Recently shipped <span class="rot" data-rot='{json.dumps(SHIPPED)}' aria-live="polite">{E(SHIPPED[0])}</span></p>
           <div class="ctas">
             <a class="btn" href="#contact" data-type="job">Hire me</a>
